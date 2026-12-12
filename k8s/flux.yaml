@@ -84,6 +84,9 @@ spec:
     - app: gateway
       path: ./k8s/networking/gateway
       dependsOn: [{ "name": "infra-configs" }, { "name": "networking" }]
+    - app: ddns
+      path: ./k8s/networking/ddns
+      dependsOn: [{ "name": "infra-configs" }, { "name": "networking" }]
     - app: blocky
       path: ./k8s/networking/blocky
       dependsOn: [{ "name": "infra-configs" }, { "name": "networking" }]
