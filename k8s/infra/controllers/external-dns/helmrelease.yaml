@@ -21,12 +21,15 @@ spec:
       repository: registry.k8s.io/external-dns/external-dns
     provider:
       name: cloudflare
+    policy: sync
+    txtOwnerId: homelab
     domainFilters:
       - tale.me
     sources:
       - gateway-httproute
     extraArgs:
       - --cloudflare-proxied
+      - --cloudflare-record-comment=external-dns:homelab
     env:
       - name: CF_API_TOKEN
         valueFrom:
