@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: omada-controller-helm
-      version: 1.4.1
+      version: 1.9.0
       sourceRef:
         kind: HelmRepository
         name: mbentley
@@ -18,6 +18,8 @@ spec:
   rollback:
     serverSideApply: enabled
   values:
+    image:
+      tag: 6.3.0.112
     config:
       timezone: America/New_York
       externalMongoDBUrlSecret:
@@ -32,7 +34,7 @@ spec:
         storageClassName: cluster-nvmf
         size: 10Gi
       logs:
-        storageClass: cluster-nvmf
+        storageClassName: cluster-nvmf
         size: 1Gi
     resources:
       requests:
