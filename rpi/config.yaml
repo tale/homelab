@@ -36,6 +36,13 @@ nut:
   # Talos nodes, and a secondary can do nothing but watch.
   monitor_password: cluster-local
 
+  # At 30% load the battery hits 60% after 5 minutes and lasts another 13. Nodes
+  # can need 8 of those: 5 to drain and 3 to stop their pods.
+  low_charge: 60
+  monitor_role: primary
+  shutdown_command: /usr/bin/systemctl poweroff
+  final_delay: 480
+
   # Mirrors the Talos nodes' VPC interface on the cluster switch: no DHCP, no
   # DNS, and deliberately no default route, so shutdown coordination rides the
   # dumb switch and works with the router dead. The one route is management

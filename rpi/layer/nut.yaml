@@ -89,7 +89,9 @@
 #
 # X-Env-Var-monitor_role: secondary
 # X-Env-Var-monitor_role-Desc: Role of the local upsmon. A secondary can only
-#  watch; a primary is the one that tells upsd when the shutdown may proceed.
+#  watch; a primary orders the shutdown, then has the UPS cut its output so
+#  everything on it boots again when mains returns. That needs a
+#  shutdown_command that powers off.
 # X-Env-Var-monitor_role-Required: n
 # X-Env-Var-monitor_role-Valid: keywords:primary,secondary
 # X-Env-Var-monitor_role-Set: y
@@ -101,6 +103,21 @@
 # X-Env-Var-shutdown_command-Required: n
 # X-Env-Var-shutdown_command-Valid: string
 # X-Env-Var-shutdown_command-Set: y
+#
+# X-Env-Var-low_charge:
+# X-Env-Var-low_charge-Desc: Battery percentage that counts as low, replacing the
+#  UPS's own flag. If empty, the UPS decides.
+# X-Env-Var-low_charge-Required: n
+# X-Env-Var-low_charge-Valid: string-or-empty
+# X-Env-Var-low_charge-Set: y
+#
+# X-Env-Var-final_delay: 5
+# X-Env-Var-final_delay-Desc: Seconds a primary waits between ordering the
+#  shutdown and running shutdown_command. NUT can't see when clients have
+#  actually powered off, so this must cover their slowest shutdown.
+# X-Env-Var-final_delay-Required: n
+# X-Env-Var-final_delay-Valid: int:0-3600
+# X-Env-Var-final_delay-Set: y
 #
 # X-Env-Var-exporter: y
 # X-Env-Var-exporter-Desc: Install the Prometheus exporter.

@@ -87,7 +87,9 @@ spec:
             summary: "UPS {{ $labels.ups }} is running on battery"
 
         - alert: UPSBatteryLow
-          expr: network_ups_tools_ups_status{flag="LB"} == 1
+          expr: >-
+            network_ups_tools_ups_status{flag="LB"} == 1
+            and ignoring (flag) network_ups_tools_ups_status{flag="OB"} == 1
           labels:
             severity: critical
           annotations:

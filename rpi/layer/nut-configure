@@ -26,6 +26,10 @@ if [ -n "$IGconf_nut_productid" ]; then
   printf '  productid = %s\n' "$IGconf_nut_productid" >> "$rootfs/etc/nut/ups.conf"
 fi
 
+if [ -n "$IGconf_nut_low_charge" ]; then
+  printf '  ignorelb\n  override.battery.charge.low = %s\n' "$IGconf_nut_low_charge" >> "$rootfs/etc/nut/ups.conf"
+fi
+
 cat > "$rootfs/etc/nut/upsd.conf" <<EOF
 LISTEN $IGconf_nut_listen_address $IGconf_nut_listen_port
 EOF
@@ -36,17 +40,46 @@ cat > "$rootfs/etc/nut/upsd.users" <<EOF
 # nothing but read.
 [$IGconf_nut_monitor_user]
   password = $IGconf_nut_monitor_password
-  upsmon $IGconf_nut_monitor_role
+  upsmon secondary
 EOF
 
+local_user=$IGconf_nut_monitor_user
+local_password=$IGconf_nut_monitor_password
+
+# Every client knows monitor_password, so it must not be able to order a shutdown.
+if [ "$IGconf_nut_monitor_role" = "primary" ]; then
+  local_user=primary
+  local_password=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+
+  cat >> "$rootfs/etc/nut/upsd.users" <<EOF
+
+[$local_user]
+  password = $local_password
+  upsmon primary
+EOF
+fi
+
 cat > "$rootfs/etc/nut/upsmon.conf" <<EOF
-# The local upsmon watches over a loopback connection to its own upsd. What it
-# does on a low-battery event is nut.shutdown_command; by default nothing, so
-# the appliance keeps serving upsd to its clients and dies last on its own.
 MINSUPPLIES 1
-MONITOR $IGconf_nut_ups_name@localhost 1 $IGconf_nut_monitor_user $IGconf_nut_monitor_password $IGconf_nut_monitor_role
+MONITOR $IGconf_nut_ups_name@localhost 1 $local_user $local_password $IGconf_nut_monitor_role
 SHUTDOWNCMD "$IGconf_nut_shutdown_command"
 EOF
+
+if [ "$IGconf_nut_monitor_role" = "primary" ]; then
+  # Debian's nutshutdown hook cuts the UPS output if this flag exists.
+  cat >> "$rootfs/etc/nut/upsmon.conf" <<EOF
+FINALDELAY $IGconf_nut_final_delay
+POWERDOWNFLAG /etc/killpower
+EOF
+
+  # CyberPower rounds these down to whole minutes, so the default 20s cuts the
+  # output immediately.
+  printf '  offdelay = 60\n  ondelay = 120\n' >> "$rootfs/etc/nut/ups.conf"
+
+  # Reboots the appliance if the UPS ignores the cut, so it never stays halted.
+  # systemd kills shutdown hooks after 90s, which caps this.
+  printf 'POWEROFF_WAIT=65\n' >> "$rootfs/etc/nut/nut.conf"
+fi
 
 # USB drivers don't re-grab a re-enumerated UPS on their own, so bounce upsd
 # whenever the device is plugged or pulled. Only possible when we know which
