@@ -19,7 +19,7 @@ spec:
     serverSideApply: enabled
   values:
     image:
-      tag: 6.3.0.112
+      tag: 6.4.0.53
     config:
       timezone: America/New_York
       externalMongoDBUrlSecret:
