@@ -28,5 +28,25 @@ spec:
           metrics:
             prometheus:
               disable: false
+        envoyProxy:
+          provider:
+            type: Kubernetes
+            kubernetes:
+              envoyDeployment:
+                replicas: 3
+                pod:
+                  topologySpreadConstraints:
+                    - maxSkew: 1
+                      topologyKey: kubernetes.io/hostname
+                      whenUnsatisfiable: DoNotSchedule
+                      matchLabelKeys:
+                        - pod-template-hash
+                      labelSelector:
+                        matchLabels:
+                          app.kubernetes.io/component: proxy
+                          app.kubernetes.io/managed-by: envoy-gateway
+                          gateway.envoyproxy.io/owning-gateway-name: envoy-gw
+              envoyPDB:
+                maxUnavailable: 1
     deployment:
       replicas: 2
