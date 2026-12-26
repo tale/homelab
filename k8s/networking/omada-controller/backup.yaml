@@ -24,7 +24,7 @@ spec:
                 - sh
                 - -c
                 - mongodump --host=omada-mongodb --username=root --password="$MONGO_ROOT_PASSWORD"
-                  --authenticationDatabase=admin --db=omada --gzip --archive=/dump/omada.archive.gz.tmp
+                  --authenticationDatabase=admin --gzip --archive=/dump/omada.archive.gz.tmp
                   && mv -f /dump/omada.archive.gz.tmp /dump/omada.archive.gz && ls -l
                   /dump/omada.archive.gz
               env:
