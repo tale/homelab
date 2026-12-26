@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 5.0.1
+      version: 5.4.0
       sourceRef:
         kind: HelmRepository
         name: bjw-s
@@ -22,11 +22,14 @@ spec:
     controllers:
       blocky:
         type: daemonset
+        pod:
+          priorityClassName: system-cluster-critical
         containers:
           blocky:
             image:
               repository: ghcr.io/0xerr0r/blocky
-              tag: latest
+              tag: v0.39.0
+              pullPolicy: IfNotPresent
             env:
               TZ: America/New_York
             probes:
@@ -34,18 +37,26 @@ spec:
                 enabled: true
                 custom: true
                 spec:
-                  tcpSocket:
-                    port: 53
+                  exec:
+                    command: ["/app/blocky", "healthcheck"]
                   initialDelaySeconds: 10
                   periodSeconds: 30
+                  timeoutSeconds: 5
               readiness:
                 enabled: true
                 custom: true
                 spec:
-                  tcpSocket:
-                    port: 53
+                  exec:
+                    command: ["/app/blocky", "healthcheck"]
                   initialDelaySeconds: 5
                   periodSeconds: 10
+                  timeoutSeconds: 5
+            resources:
+              requests:
+                cpu: 50m
+                memory: 128Mi
+              limits:
+                memory: 512Mi
             securityContext:
               allowPrivilegeEscalation: false
               runAsNonRoot: true
@@ -61,7 +72,7 @@ spec:
           redis:
             image:
               repository: redis
-              tag: "7"
+              tag: 8.12.2
             args: ["--save", "", "--appendonly", "no"]
             resources:
               requests:
@@ -112,6 +123,12 @@ spec:
             targetPort: 6379
 
     persistence:
+      cache:
+        type: emptyDir
+        advancedMounts:
+          blocky:
+            blocky:
+              - path: /app/cache
       config:
         type: configMap
         name: blocky-config

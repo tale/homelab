@@ -14,16 +14,25 @@ clientLookup:
   singleNameOrder:
     - 1
 upstreams:
+  init:
+    strategy: fast
   groups:
     default:
       - tcp-tls:1.1.1.1:853
       - tcp-tls:8.8.8.8:853
       - 9.9.9.9
 blocking:
+  loading:
+    strategy: fast
+    downloads:
+      timeout: 10s
+      attempts: 10
+      cooldown: 30s
+      cachePath: /app/cache
   denylists:
     ads:
       - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
-      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/pro.txt
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro.txt
     fake-news:
       - https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/fakenews-only/hosts
   clientGroupsBlock:

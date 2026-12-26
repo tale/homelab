@@ -78,6 +78,14 @@ spec:
             summary: "No Blocky replicas are reporting metrics"
             description: "All scrapes failed or targets disappeared. Check DNS availability and Blocky scrape discovery."
 
+        - alert: BlocklistDownloadFailing
+          expr: max(increase(blocky_failed_downloads_total[9h])) >= 20
+          labels:
+            severity: warning
+          annotations:
+            summary: "Blocky keeps failing to download a blocklist"
+            description: "Ads may be getting through. Check the Blocky logs for the failing URL."
+
         - alert: UPSOnBattery
           expr: network_ups_tools_ups_status{flag="OB"} == 1
           for: 1m
