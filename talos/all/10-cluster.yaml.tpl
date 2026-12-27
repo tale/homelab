@@ -29,19 +29,6 @@ kind: KubeFlannelCNIConfig
 $patch: delete
 ---
 apiVersion: v1alpha1
-kind: WorkloadResourceConfig
-$patch: delete
----
-apiVersion: v1alpha1
-kind: VolumeConfig
-name: EPHEMERAL
-$patch: delete
----
-apiVersion: v1alpha1
-kind: SecurityProfileConfig
-workloadIsolation: false
----
-apiVersion: v1alpha1
 kind: KubeProxyConfig
 enabled: false
 ---
