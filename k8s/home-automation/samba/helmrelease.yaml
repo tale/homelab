@@ -141,10 +141,7 @@ spec:
 
     persistence:
       data:
-        accessMode: ReadWriteOnce
-        size: 500Gi
-        storageClass: cluster-nvmf
-        retain: true
+        existingClaim: samba-data
         advancedMounts:
           samba:
             samba:

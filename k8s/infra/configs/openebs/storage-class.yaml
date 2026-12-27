@@ -3,6 +3,7 @@ apiVersion: "storage.k8s.io/v1"
 kind: "StorageClass"
 metadata:
   name: "cluster-nvmf"
+allowVolumeExpansion: true
 parameters:
   allowVolumeExpansion: "true"
   fsType: "xfs"
@@ -15,6 +16,7 @@ apiVersion: "storage.k8s.io/v1"
 kind: "StorageClass"
 metadata:
   name: "cluster-nvmf-ephemeral"
+allowVolumeExpansion: true
 parameters:
   allowVolumeExpansion: "true"
   fsType: "xfs"
