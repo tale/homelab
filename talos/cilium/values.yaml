@@ -1,6 +1,7 @@
 ipam:
   mode: kubernetes
 kubeProxyReplacement: true
+conntrackGCMaxInterval: 5m
 operator:
   replicas: 1
   prometheus:

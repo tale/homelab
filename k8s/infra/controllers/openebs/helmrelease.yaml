@@ -34,6 +34,10 @@ spec:
           enabled: true
     monitoring:
       enabled: true
+    loki:
+      enabled: false
+    alloy:
+      enabled: false
     mayastor:
       io_engine:
         envcontext: "iova-mode=pa"
