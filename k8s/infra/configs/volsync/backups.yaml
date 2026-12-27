@@ -68,6 +68,10 @@ spec:
       schedule: "0 4 * * *"
       cacheCapacity: 2Gi
       copyMethod: Snapshot
+      moverSecurityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
 
     - app: omada-mongodb
       namespace: networking
