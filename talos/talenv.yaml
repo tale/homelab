@@ -1,5 +1,5 @@
 ---
-TALOS_VERSION: v1.13.7
+TALOS_VERSION: v1.13.14
 KUBERNETES_VERSION: v1.35.7
 CILIUM_VERSION: 1.19.6
 # Includes Tailscale and NUT client extensions
