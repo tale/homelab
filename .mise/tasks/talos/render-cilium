@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
-#MISE description="Render the Cilium Helm chart into talos/cilium/manifest.gen.yaml"
+#MISE description="Render the Cilium Helm chart into talos/all/40-cilium.gen.yaml"
 set -euo pipefail
 
 cd "$MISE_PROJECT_ROOT/talos"
 
-cilium_version="$(yq '.CILIUM_VERSION' talenv.yaml)"
-chart_url="https://helm.cilium.io/cilium-${cilium_version}.tgz"
+cilium_version="$(yq '.data.ciliumVersion' topf.yaml)"
+manifest="$(mktemp)"
+trap 'rm -f "$manifest"' EXIT
 
-cp cilium/patch.yaml cilium/manifest.gen.yaml
-helm template cilium "$chart_url" \
+helm template cilium "https://helm.cilium.io/cilium-${cilium_version}.tgz" \
 	--namespace kube-system --create-namespace \
-	-f cilium/values.yaml \
-	| sed -e 's/\$/$$/g' -e 's/^/        /' \
-	>> cilium/manifest.gen.yaml
+	-f cilium/values.yaml > "$manifest"
+
+SRC="$manifest" yq -n \
+	'.cluster.inlineManifests = [{"name": "cilium", "contents": load_str(strenv(SRC))}]' \
+	> all/40-cilium.gen.yaml

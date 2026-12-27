@@ -3,4 +3,4 @@
 set -euo pipefail
 
 cd "$MISE_PROJECT_ROOT/talos"
-rm -rf clusterconfig cilium/manifest.gen.yaml
+rm -rf clusterconfig all/40-cilium.gen.yaml

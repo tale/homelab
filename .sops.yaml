@@ -3,7 +3,7 @@ creation_rules:
     encrypted_regex: "^(data|stringData)$"
     age: >-
       age1694wse79axvlhlll9te66wqx0xzqcwu0age2dewtdfv9mu07jfxq0wmlzr
-  - path_regex: "^talos/extensions/.*\\.sops\\.yaml$"
+  - path_regex: "^talos/all/.*\\.sops\\.yaml$"
     encrypted_regex: "^(environment)$"
     age: >-
       age1694wse79axvlhlll9te66wqx0xzqcwu0age2dewtdfv9mu07jfxq0wmlzr

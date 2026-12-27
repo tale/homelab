@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-#MISE description="Render Talos machineconfigs (re-renders Cilium first)"
+#MISE description="Render Talos machineconfigs and talosconfig (re-renders Cilium first)"
 #MISE depends=["talos:render-cilium"]
 set -euo pipefail
 
 cd "$MISE_PROJECT_ROOT/talos"
-talhelper genconfig
+umask 077
+topf render -o clusterconfig
+topf talosconfig > clusterconfig/talosconfig.new
+mv clusterconfig/talosconfig.new clusterconfig/talosconfig

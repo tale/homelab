@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Apply Talos config with topf, e.g. --dry-run or --nodes-filter 74p"
+#MISE depends=["talos:render-cilium"]
+set -euo pipefail
+
+cd "$MISE_PROJECT_ROOT/talos"
+topf apply "$@"

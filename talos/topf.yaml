@@ -1,0 +1,19 @@
+clusterName: tale-lab
+clusterEndpoint: https://172.31.42.100:6443
+talosVersion: v1.15.0
+kubernetesVersion: v1.35.7
+schematicId: 4aa284544d753d1ef1452b4f6129ba3a399b805bb2a7dbe0b1d05e149d3c4dd5
+secureboot: true
+secretsPath: talsecret.sops.yaml
+data:
+  ciliumVersion: 1.19.12
+nodes:
+  - host: talos-pk9-lp1
+    ip: 172.31.42.2
+    role: control-plane
+  - host: talos-z4f-vra
+    ip: 172.31.42.3
+    role: control-plane
+  - host: talos-74p-1fd
+    ip: 172.31.42.4
+    role: control-plane
