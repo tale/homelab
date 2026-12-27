@@ -14,17 +14,6 @@ machine:
     net.ipv4.ip_forward: "1"
     net.ipv6.conf.all.forwarding: "1"
     vm.nr_hugepages: "1024"
-  kubelet:
-    image: ghcr.io/siderolabs/kubelet:{{ .KubernetesVersion }}
-    defaultRuntimeSeccompProfileEnabled: true
-    disableManifestsDirectory: true
-    extraArgs:
-      rotate-server-certificates: true
-    extraMounts:
-      - destination: /var/local
-        type: bind
-        source: /var/local
-        options: [bind, rshared, rw]
 cluster:
   extraManifests:
     - https://raw.githubusercontent.com/alex1989hu/kubelet-serving-cert-approver/main/deploy/standalone-install.yaml
@@ -32,7 +21,8 @@ cluster:
 ---
 apiVersion: v1alpha1
 kind: KubeletConfig
-$patch: delete
+extraArgs:
+  rotate-server-certificates: "true"
 ---
 apiVersion: v1alpha1
 kind: KubeFlannelCNIConfig

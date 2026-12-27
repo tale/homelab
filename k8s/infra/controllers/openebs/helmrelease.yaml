@@ -39,6 +39,9 @@ spec:
     alloy:
       enabled: false
     mayastor:
+      etcd:
+        localpvScConfig:
+          basePath: /var/mnt/openebs/etcd
       io_engine:
         envcontext: "iova-mode=pa"
       csi:
