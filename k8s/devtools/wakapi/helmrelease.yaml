@@ -76,6 +76,17 @@ spec:
                     name: wakapi-secrets
                     key: password-salt
 
+              WAKAPI_WAKATIME_CLIENT_ID:
+                valueFrom:
+                  secretKeyRef:
+                    name: wakapi-secrets
+                    key: wakatime-client-id
+              WAKAPI_WAKATIME_CLIENT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: wakapi-secrets
+                    key: wakatime-client-secret
+
               WAKAPI_MAIL_ENABLED: "true"
               WAKAPI_MAIL_SENDER: Wakapi <noreply@tale.me>
               WAKAPI_MAIL_SMTP_HOST: email-smtp.us-east-1.amazonaws.com
