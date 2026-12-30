@@ -45,14 +45,6 @@ spec:
       cacheCapacity: 2Gi
       copyMethod: Snapshot
 
-    - app: eufy-security-ws
-      namespace: home-automation
-      pvc: eufy-security-ws
-      repository: eufy-security-ws
-      schedule: "30 3 * * *"
-      cacheCapacity: 1Gi
-      copyMethod: Snapshot
-
     - app: scrypted
       namespace: home-automation
       pvc: scrypted
