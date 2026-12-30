@@ -188,6 +188,16 @@ spec:
           annotations:
             summary: "Job {{ $labels.namespace }}/{{ $labels.job_name }} failed"
 
+        - alert: PVCNearlyFull
+          expr: >-
+            max by (namespace, persistentvolumeclaim)
+            (kubelet_volume_stats_used_bytes / kubelet_volume_stats_capacity_bytes) > 0.9
+          for: 30m
+          labels:
+            severity: warning
+          annotations:
+            summary: "PVC {{ $labels.namespace }}/{{ $labels.persistentvolumeclaim }} is {{ $value | humanizePercentage }} full"
+
         - alert: PostgresBackupStale
           expr: >-
             cnpg_collector_last_available_backup_timestamp > 0
