@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 5.0.1
+      version: 5.4.0
       sourceRef:
         kind: HelmRepository
         name: bjw-s
@@ -29,8 +29,8 @@ spec:
             env:
               LAN_INTERFACE: enp0s31f6
               EUFY_SDK_REF: 0.9.1
-              TUYA_LOCAL_REF: 2026.4.1
-              HA_SCRYPTED_REF: d97c417843c33341d0eb2ddd5326c6ebf58d36b4
+              TUYA_LOCAL_REF: 2026.12.2
+              HA_SCRYPTED_REF: 010439f7f1f458d06c5955f84a4a5fd14eadaf3d
               DISABLED_ENTITY_MATCHES: T8113N632105314A T8113N6321053916 T8010N1320520685
             command:
               - sh
@@ -49,7 +49,7 @@ spec:
           home-assistant:
             image:
               repository: ghcr.io/home-assistant/home-assistant
-              tag: "2026.8.2"
+              tag: "2026.12.4"
               pullPolicy: IfNotPresent
             env:
               TZ: America/New_York

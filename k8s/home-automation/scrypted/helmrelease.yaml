@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: 5.0.1
+      version: 5.4.0
       sourceRef:
         kind: HelmRepository
         name: bjw-s
@@ -25,7 +25,7 @@ spec:
           seed-user:
             image:
               repository: ghcr.io/koush/scrypted
-              tag: latest
+              tag: v0.150.0-noble-full@sha256:230d79ced6f2e850fe30f2153d44e1bf58ac387576c1d103c50ed5aac83de258
               pullPolicy: IfNotPresent
             env:
               NODE_PATH: /server/node_modules
@@ -93,7 +93,7 @@ spec:
           scrypted:
             image:
               repository: ghcr.io/koush/scrypted
-              tag: latest
+              tag: v0.150.0-noble-full@sha256:230d79ced6f2e850fe30f2153d44e1bf58ac387576c1d103c50ed5aac83de258
               pullPolicy: IfNotPresent
             probes:
               liveness:
