@@ -99,9 +99,6 @@ spec:
     - app: home-assistant
       path: ./k8s/home-automation/home-assistant
       dependsOn: [{ "name": "infra-configs" }, { "name": "home-automation" }]
-    - app: eufy-sdk-bridge
-      path: ./k8s/home-automation/eufy-sdk-bridge
-      dependsOn: [{ "name": "infra-configs" }, { "name": "home-automation" }]
     - app: scrypted
       path: ./k8s/home-automation/scrypted
       dependsOn: [{ "name": "infra-configs" }, { "name": "home-automation" }]

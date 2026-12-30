@@ -3,6 +3,8 @@ kind: Kustomization
 
 resources:
   - secret.sops.yaml
+  - eufy-secret.sops.yaml
+  - eufy-pvc.yaml
   - helmrelease.yaml
 
 configMapGenerator:
